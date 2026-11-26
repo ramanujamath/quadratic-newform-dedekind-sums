@@ -1,0 +1,129 @@
+\section{A modular unit and its transformation}\label{sec:unit}
+
+\subsection{\texorpdfstring{The function $U$}{The function U}}
+Define
+\begin{equation}\label{eq:U}
+  U(z)=\prod_{b\ge1}\prod_{t=1}^{q_1-1}\bigl(1-\zeta^t\sQ^b\bigr)^{\chi_1(t)\chi_2(b)} .
+\end{equation}
+The product converges locally uniformly to a nonvanishing holomorphic function
+on $\HH$, and its expansion lies in $\Z[\zeta][[\sQ]]$ with constant term $1$:
+all exponents are integers and each coefficient involves only finitely many
+factors. Taking the logarithm of each factor by its power series at $\sQ=0$,
+expanding, and using \eqref{eq:gauss}, we get
+\[
+  \log U=-\sum_{b,k\ge1}\frac{\chi_2(b)}k\Bigl(\sum_{t=1}^{q_1-1}\chi_1(t)\zeta^{kt}\Bigr)\sQ^{bk}
+  =-\tau_1\sum_{b,k\ge1}\frac{\chi_1(k)\chi_2(b)}k\sQ^{bk}=-\tau_1f .
+\]
+Here $\log U$ is the holomorphic logarithm on $\HH$ given by this series. With
+\eqref{eq:S-def} we obtain, for every $\gamma\in\Gamma_1(N)$,
+\begin{equation}\label{eq:U-transform}
+  \frac{U(\gamma z)}{U(z)}=e^{-\pi iS_{12}(\gamma)},\qquad U=1-\tau_1\sQ+O(\sQ^2).
+\end{equation}
+So $U$ is invariant under $\gamma$ exactly when $S_{12}(\gamma)$ is an even integer.
+
+\subsection{A finite product of Siegel functions}
+For integers $s,t$ put $e_{s,t}=\chi_1(t)\chi_2(s)$ and
+\[
+  T=\{t\in\Z:1\le t<q_1/2\},\qquad v_{s,t}=\Bigl(\frac s{q_2},\frac t{q_1}\Bigr).
+\]
+In all sums and products over $s,t$ below, $1\le s<q_2$ and $t\in T$, and factors
+with $e_{s,t}=0$ are omitted. If $q_1$ is even, the midpoint $q_1/2$ is not a unit
+modulo $q_1$ (an even conductor is at least $4$), so $T$ contains exactly one
+element of each pair $\{t,q_1-t\}$ of units. Since
+$e_{q_2-s,q_1-t}=\chi_1(-1)\chi_2(-1)e_{s,t}=e_{s,t}$, the two infinite products in
+\eqref{eq:siegel}, evaluated at $w=q_2z$ and $v=v_{s,t}$, account for the pair of
+factors $t$ and $q_1-t$ in \eqref{eq:U}.
+
+Put
+\[
+  \sigma_0=\sum_{t\in T}\chi_1(t),\qquad \sigma_1=\sum_{t\in T}t\chi_1(t),\qquad
+  M_j=\sum_{s=1}^{q_2-1}s^j\chi_2(s)\quad(j=0,1,2).
+\]
+Then $M_0=0$ because $\chi_2$ is nontrivial. If $\varepsilon=1$, pairing $t$ with
+$q_1-t$ gives $2\sigma_0=0$, and replacing $s$ by $q_2-s$ gives $2M_1=q_2M_0=0$. If
+$\varepsilon=-1$, the same replacement gives $2M_2=2q_2M_1-q_2^2M_0$, so $M_2=q_2M_1$.
+Moreover $\sigma_0\sum_{s}\chi_2(s)B_2(s/q_2)=0$: for even characters $\sigma_0=0$,
+and for odd characters the second factor vanishes because $B_2(1-x)=B_2(x)$. So
+all powers of $\sQ$ in the prefactors of \eqref{eq:siegel} cancel, and
+\begin{equation}\label{eq:U-siegel}
+  U(z)=C\prod_{t\in T}\prod_{s=1}^{q_2-1}h_{v_{s,t}}(q_2z)^{e_{s,t}},
+\end{equation}
+where $C$ is a root of unity (the remaining prefactors are exponentials of
+rational multiples of $\pi i$).
+
+\begin{lemma}\label{lem:growth}
+For every $\sigma\in SL_2(\Z)$, both $U(\sigma z)$ and $U(\sigma z)^{-1}$ grow at most
+exponentially as $\operatorname{Im}z\to\infty$, uniformly for $\operatorname{Re}z$ in a bounded
+interval.
+\end{lemma}
+
+\begin{proof}
+Put $D=\mathrm{diag}(q_2,1)$ and choose $\rho\in SL_2(\Z)$ with $\rho\infty=D\sigma\infty$.
+Then $\rho^{-1}D\sigma$ is upper triangular with positive determinant, so it acts as
+$z\mapsto\lambda z+\mu$ with $\lambda\in\Q_{>0}$, $\mu\in\Q$. By \eqref{eq:siegel-M}, each
+factor $h_v(q_2\sigma z)$ is a constant times $h_{v\rho}(\lambda z+\mu)$. After reducing the
+first coordinate of $v\rho$ modulo $\Z$ by \eqref{eq:siegel-shift}, the product
+\eqref{eq:siegel} is a nonzero constant times a rational power of
+$e^{2\pi i(\lambda z+\mu)}$ times a convergent product tending to $1$. (If the first
+coordinate is $0$, the second is not an integer, so the leading factor is
+still nonzero.) Hence the finite product \eqref{eq:U-siegel} and its inverse grow
+at most exponentially.
+\end{proof}
+
+\subsection{Invariance and evenness}
+
+\begin{proposition}\label{prop:even}
+$U$ is a modular unit for $\Gamma_1(N)$, and $S_{12}(\Gamma_1(N))\subseteq2\Z$.
+\end{proposition}
+
+\begin{proof}
+Fix $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_1(N)$ and write
+\[
+  a=1+N\alpha,\qquad d=1+N\delta,\qquad c=Nr\qquad(\alpha,\delta,r\in\Z).
+\]
+The matrix $M=\begin{pmatrix}a&q_2b\\c/q_2&d\end{pmatrix}$ lies in $SL_2(\Z)$ and satisfies
+$q_2\gamma z=M(q_2z)$. The shift $v_{s,t}M-v_{s,t}=(u_1,u_2)$ is integral:
+\begin{equation}\label{eq:shift}
+  u_1=q_1\alpha s+rt,\qquad u_2=bs+q_2\delta t .
+\end{equation}
+By \eqref{eq:siegel-M}, each factor of \eqref{eq:U-siegel} picks up the same
+multiplier $\kappa(M)$, and these cancel because
+$\sum_{s,t}e_{s,t}=\sigma_0M_0=0$. Put
+\[
+  P=\sum_{s,t}e_{s,t}(u_1u_2+u_1+u_2),\qquad
+  F=\sum_{s,t}e_{s,t}\Bigl(-\frac{u_1t}{q_1}+\frac{u_2s}{q_2}\Bigr).
+\]
+Then \eqref{eq:siegel-shift} gives
+\begin{equation}\label{eq:PF}
+  \frac{U(\gamma z)}{U(z)}=e^{\pi i(P+F)}.
+\end{equation}
+Expanding both sums with \eqref{eq:shift} and using $M_0=0$ gives the exact
+identities
+\begin{align}
+  P&=q_1\alpha b\,\sigma_0M_2+(N\alpha\delta+rb)\,\sigma_1M_1+(q_1\alpha+b)\,\sigma_0M_1,\label{eq:P}\\
+  F&=(\delta-\alpha)\,\sigma_1M_1+\frac b{q_2}\,\sigma_0M_2 .\label{eq:F}
+\end{align}
+If $\varepsilon=1$, then $\sigma_0=M_1=0$, so $P=F=0$.
+
+Suppose $\varepsilon=-1$. Substituting $M_2=q_2M_1$ and the determinant identity
+$\alpha+\delta+N\alpha\delta=br$ (from $ad-bc=1$) into \eqref{eq:P} and \eqref{eq:F} gives
+\begin{equation}\label{eq:PF-odd}
+  P+F=M_1\bigl[\alpha q_1(q_2b+1)\sigma_0+2b\sigma_0+2(rb-\alpha)\sigma_1\bigr].
+\end{equation}
+This is an even integer. If $q_1$ is even, the bracket is even. If $q_2$ is even,
+$M_1$ is even: modulo $2$ each nonzero summand $s\chi_2(s)$ is $1$ (the units modulo
+$q_2$ are odd), and the units pair up without fixed points under $s\mapsto q_2-s$.
+If both conductors are odd and $\alpha$ is even, then $\alpha(q_2b+1)$ is even; if
+$\alpha$ is odd, then $a=1+N\alpha$ is even, so $ad-bc=1$ forces $b$ odd and $q_2b+1$ is
+even.
+
+Hence $U(\gamma z)=U(z)$ for all $\gamma\in\Gamma_1(N)$, and \eqref{eq:U-transform}
+gives $S_{12}(\Gamma_1(N))\subseteq2\Z$.
+
+It remains to check the behaviour at the cusps. At a cusp $\sigma\infty$ of width
+$w$, invariance makes $U(\sigma z)$ periodic with period $w$, so it is a single-valued
+holomorphic function of $e^{2\pi iz/w}$ on a punctured disc. By
+\cref{lem:growth} it is bounded by a power of $|e^{2\pi iz/w}|^{-1}$, so it has at
+most a pole there; the same applies to $U^{-1}$. Since $U$ is holomorphic and
+nonvanishing on $\HH$, it is a modular unit.
+\end{proof}

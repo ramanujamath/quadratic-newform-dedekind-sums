@@ -1,0 +1,114 @@
+\section{Notation and background}\label{sec:background}
+
+\subsection{Characters and Gauss sums}
+Dirichlet characters are extended by $0$ to integers not coprime to their
+conductor. A character $\chi$ is \emph{even} if $\chi(-1)=1$ and \emph{odd} if
+$\chi(-1)=-1$. The nontrivial primitive quadratic characters are exactly the
+Kronecker symbols $\chi(n)=\bigl(\tfrac Dn\bigr)$ attached to fundamental
+discriminants $D\ne1$; the conductor is $|D|$ and the parity is the sign of $D$.
+In particular:
+
+\begin{fact}\label{fact:conductors}
+An odd conductor of a primitive quadratic character is squarefree, and an even
+one has the form $4d_0$ or $8d_0$ with $d_0$ odd and squarefree.
+\end{fact}
+
+Let $\zeta=e^{2\pi i/q_1}$ and let
+\[
+  \tau_1=\sum_{t=0}^{q_1-1}\chi_1(t)\zeta^t
+\]
+be the Gauss sum of $\chi_1$. Since $\chi_1$ is primitive and real,
+\begin{equation}\label{eq:gauss}
+  \sum_{t=0}^{q_1-1}\chi_1(t)\zeta^{kt}=\tau_1\chi_1(k)\quad(k\in\Z),\qquad
+  \tau_1^2=\varepsilon q_1 .
+\end{equation}
+
+\subsection{The upper half-plane}
+Let $\HH=\{z\in\C:\operatorname{Im}z>0\}$ and $\sQ=e^{2\pi iz}$ (we write $\sQ$
+because $q_1,q_2$ denote conductors). Real $2\times2$ matrices of positive
+determinant act on $\HH$ by $\begin{pmatrix}a&b\\c&d\end{pmatrix}z=\frac{az+b}{cz+d}$.
+For a ring $R$, $R[[\sQ]]$ is the ring of power series in $\sQ$ and $R((\sQ))$ the
+ring of Laurent series with finitely many negative powers.
+
+\subsection{The newform Dedekind sum}
+Define
+\begin{equation}\label{eq:f}
+  f(z)=\sum_{n\ge1}A(n)\sQ^n,\qquad
+  A(n)=\sum_{\substack{u,v\ge1\\uv=n}}\frac{\chi_1(u)\chi_2(v)}u .
+\end{equation}
+By \cite[Definition~1.1 and Lemma~2.1]{SVY}, for every $\gamma\in\Gamma_1(N)$ the
+difference $f(\gamma z)-f(z)$ does not depend on $z\in\HH$. The newform Dedekind
+sum is
+\begin{equation}\label{eq:S-def}
+  S_{12}(\gamma)=\frac{\tau_1}{\pi i}\bigl(f(\gamma z)-f(z)\bigr)\qquad(\gamma\in\Gamma_1(N)).
+\end{equation}
+Adding the differences for $\gamma$ and $\delta$ shows that $S_{12}$ is a
+homomorphism: $S_{12}(\gamma\delta)=S_{12}(\gamma)+S_{12}(\delta)$.
+
+For comparison with the finite-sum definition, let $\{x\}=x-\lfloor x\rfloor$ and
+let $B_1(x)=\{x\}-\frac12$ for $x\notin\Z$ and $B_1(x)=0$ for $x\in\Z$. If
+$\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_1(N)$ has $c>0$, then
+\cite[Theorem~1.2]{SVY} gives
+\begin{equation}\label{eq:S-finite}
+  S_{12}(\gamma)=\sum_{j=0}^{c-1}\sum_{n=0}^{q_1-1}\chi_2(j)\chi_1(n)\,
+  B_1\Bigl(\frac jc\Bigr)B_1\Bigl(\frac{aj}c+\frac n{q_1}\Bigr);
+\end{equation}
+the complex conjugates in the general formula disappear because the
+characters are real.
+
+\begin{fact}[Fricke reciprocity {\cite[Theorem~1.3]{SVY}}]\label{fact:fricke}
+For every $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_1(N)$,
+\[
+  S_{12}(\gamma)=\varepsilon\,S_{21}(\gamma^*),\qquad
+  \gamma^*=\begin{pmatrix}d&-c/N\\-bN&a\end{pmatrix}.
+\]
+The map $\gamma\mapsto\gamma^*$ is an involution of $\Gamma_1(N)$; hence
+exchanging the two characters does not change the image of the Dedekind sum,
+up to sign.
+\end{fact}
+
+\begin{fact}[Majure {\cite[Theorem~1.5]{Majure}}]\label{fact:majure}
+$S_{12}(\Gamma_1(N))$ is a nonzero cyclic subgroup of $\Q$.
+\end{fact}
+
+\subsection{Modular units}
+A \emph{congruence subgroup} is a subgroup $\Gamma$ of $SL_2(\Z)$ containing all
+matrices congruent to the identity modulo some positive integer. Its
+\emph{cusps} are the $\Gamma$-orbits on $\Q\cup\{\infty\}$. For a cusp $\sigma\infty$,
+$\sigma\in SL_2(\Z)$, the \emph{width} is the least $w\ge1$ with
+$\sigma\begin{pmatrix}1&w\\0&1\end{pmatrix}\sigma^{-1}\in\langle\Gamma,-I\rangle$; after
+applying $\sigma$ we use the local parameter $e^{2\pi iz/w}$. (Adjoining $-I$
+changes nothing for the weight-zero functions and even-weight forms used here.)
+
+A \emph{modular unit} for $\Gamma$ is a nonzero $\Gamma$-invariant function,
+meromorphic on $\HH$ and at the cusps, whose zeros and poles lie only at the
+cusps; in particular it is holomorphic and nonvanishing on $\HH$.
+
+\subsection{Siegel functions}
+Let $B_2(x)=x^2-x+\frac16$. For $v=(v_1,v_2)\in\Q^2\setminus\Z^2$, regarded as a
+row vector, let $h_v$ be the Siegel function with the normalization of
+\cite[Lemma~2.13]{Streng}. For $w\in\HH$ write $X=e^{2\pi iw}$ and
+$X^a=e^{2\pi iaw}$ for rational $a$. If $0\le v_1<1$, then
+\begin{equation}\label{eq:siegel}
+  h_v(w)=i\,e^{\pi iv_2(v_1-1)}X^{B_2(v_1)/2}\bigl(1-e^{2\pi iv_2}X^{v_1}\bigr)
+  \prod_{n\ge1}\bigl(1-e^{2\pi iv_2}X^{n+v_1}\bigr)\bigl(1-e^{-2\pi iv_2}X^{n-v_1}\bigr).
+\end{equation}
+(For $\frac12<v_1<1$ this follows from the case $0\le v_1\le\frac12$ in
+\cite[Lemma~2.13]{Streng}, using $h_{-v}=-h_v$ and the translation law below.)
+In particular $h_v$ is holomorphic and nonvanishing on $\HH$.
+
+\begin{fact}[Transformation laws {\cite[\S2]{Streng}}]\label{fact:siegel}
+There is a function $\kappa:SL_2(\Z)\to\C^\times$ with $\kappa(M)^{12}=1$ such that,
+for all $v$,
+\begin{align}
+  h_v(Mw)&=\kappa(M)\,h_{vM}(w)&&(M\in SL_2(\Z)),\label{eq:siegel-M}\\
+  h_{v+(u_1,u_2)}&=(-1)^{u_1u_2+u_1+u_2}e^{-\pi i(u_1v_2-u_2v_1)}h_v&&(u_1,u_2\in\Z).\label{eq:siegel-shift}
+\end{align}
+\end{fact}
+
+\begin{fact}[Bounded denominators]\label{fact:bounded}
+Let $g$ be a cusp form of integral weight on a congruence subgroup whose
+Fourier expansion at $\infty$ has coefficients in a number field $K$. Then there
+is a nonzero $\beta\in\OK$ such that $\beta g$ has coefficients in $\OK$; see
+\cite[Lemma~2.5 and its proof]{KL} and \cite[Corollary~4.5 and Proposition~4.6]{Streng}.
+\end{fact}

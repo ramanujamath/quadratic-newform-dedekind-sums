@@ -1,0 +1,3 @@
+-- check_image: 7 passed, 0 failed   [9.1s]
+-- check_unit: 15 passed, 0 failed   [0.4s]
+ALL PASSED

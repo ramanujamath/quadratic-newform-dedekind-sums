@@ -1,0 +1,18 @@
+
+== Primitive quadratic characters
+  [ok]   odd conductors are squarefree; even conductors are 4d0 or 8d0, d0 odd squarefree (607 discriminants)
+  [ok]   Kronecker symbols (D/.) are real characters mod |D| with chi(-1) = sign(D)
+  [ok]   (2.2): sum_t chi(t) zeta^(kt) = tau chi(k) for all k, and tau^2 = eps q (|D| < 120)
+
+== Normalization (2.3) vs the finite formula (2.4)
+  [ok]   (tau1/(pi i)) (f(gamma z) - f(z)) equals the finite sum (2.4) for 48 matrices (max dev 5.3e-15)
+
+== Homomorphism and Fricke reciprocity
+  [ok]   S12(gamma delta) = S12(gamma) + S12(delta) on products with positive lower-left entry
+  [ok]   Fricke reciprocity (2.5): S12(gamma) = eps S21(gamma*), gamma* = [[d, -c/N], [-bN, a]]
+
+== Theorem 1.1: the image is 2Z
+  [ok]   all 340 same-parity pairs with |D| <= 40: every value is an even integer and the gcd is 2 (12444 matrices, c = N r with r <= 13)
+  [info] pairs include equal characters, common conductor factors (e.g. -3,-15) and two even conductors (e.g. 8,12; -4,-8)
+
+-- check_image: 7 passed, 0 failed

@@ -1,0 +1,27 @@
+
+== log U = -tau1 f
+  [ok]   the product (3.1) equals exp(-tau1 f) through Q^39, and U = 1 - tau1 Q + O(Q^2)
+
+== Auxiliary sums H, J, M_j
+  [ok]   M0 = 0; even case H = M1 = 0; odd case M2 = q2 M1; H * sum chi2(s) B2(s/q2) = 0; chi1(q1/2) = 0
+
+== The finite Siegel product (3.7)
+  [ok]   U / prod h_(v_(s,t))(q2 z)^(w_(s,t)) is the same root of unity at three points, for 14 pairs
+
+== Invariance and the multiplier
+  [ok]   alpha + delta + N alpha delta = b r (490 matrices)
+  [ok]   the shifts v M - v are (q1 alpha s + r t, b s + q2 delta t)  (3.8)
+  [ok]   closed form (3.10) for P
+  [ok]   closed form (3.11) for F
+  [ok]   (3.12) in the odd case, and P = F = 0 in the even case
+  [ok]   P + F is an even integer for every tested matrix
+  [ok]   U(gamma z) = U(z) numerically for 40 matrices (product evaluation at Im z = 1/c)
+  [ok]   control: for a matrix of Gamma_0(65) outside Gamma_1(65) the ratio is 2.9466+0.9402j, not 1
+
+== Section 4: the coefficient argument
+  [ok]   [Q^2] V = tau^2/8
+  [ok]   [Q^4] V = tau^2 A(3)/4 + tau^4/384
+  [ok]   for all 884 pairs of even conductors (|D| <= 200): [Q^2]V is not an integer when q1 = 4d0, and [Q^4]V = d0(4 eps k + d0)/6 is not an integer when q1 = 8d0
+  [ok]   m^2 | q1 forces m = 1 for odd q1 and m in {1, 2} for even q1 (all |D| <= 2000)
+
+-- check_unit: 15 passed, 0 failed

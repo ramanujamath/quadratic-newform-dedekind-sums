@@ -1,0 +1,78 @@
+\section{The exact image}\label{sec:image}
+
+For a number field $K$ let $\OK$ be its ring of integers. A power series with
+coefficients in $K$ has \emph{bounded denominators} if multiplying it by one
+nonzero element of $\OK$ makes all its coefficients integral.
+
+\begin{lemma}\label{lem:roots}
+Let $W$ be a modular unit on a congruence subgroup $\Gamma$ whose expansion at
+$\infty$ lies in $1+\sQ\,\OK[[\sQ]]$ for a number field $K$, and let $m\ge1$. If the
+holomorphic $m$th root $V=W^{1/m}$ with constant term $1$ is $\Gamma$-invariant,
+then $V\in\OK[[\sQ]]$.
+\end{lemma}
+
+\begin{proof}
+$V$ is holomorphic and nonvanishing on $\HH$. It is meromorphic at the cusps:
+invariance makes it a single-valued function on a punctured disc at each cusp,
+and $V^m=W$ bounds its growth by a power of the inverse local parameter. Its
+expansion at $\infty$ has coefficients in $K$, by the binomial series for
+$(1+x)^{1/m}$.
+
+Let $\Delta=\sQ\prod_{n\ge1}(1-\sQ^n)^{24}$, the modular discriminant. It has weight $12$
+on $SL_2(\Z)$ and vanishes to order $w$ at a cusp of width $w$ (in the parameter
+$e^{2\pi iz/w}$). Since there are finitely many cusps, $V\Delta^k$ is a cusp form of
+weight $12k$ on $\Gamma$ for some $k\ge1$. By \cref{fact:bounded} it has bounded
+denominators, and since $\Delta^{-k}\in\Z((\sQ))$, so does $V$.
+
+Write $V=\sum_{n\ge0}c_n\sQ^n$ and fix a nonarchimedean valuation $v$ of $K$,
+normalized so that $v(K^\times)=\Z$, $v(0)=+\infty$. Bounded denominators give a minimum
+$\mu=\min_nv(c_n)$; choose $j$ with $v(c_j)=\mu$. The series $c_j^{-1}V$ has
+coefficients in the valuation ring $\{x:v(x)\ge0\}$ and nonzero reduction modulo
+its maximal ideal. Power series over a field form an integral domain, so the
+reduction of $(c_j^{-1}V)^m$ is also nonzero, and the minimum valuation of the
+coefficients of $V^m$ is $m\mu$. But $V^m=W$ has integral coefficients and constant
+term $1$, so this minimum is $0$, and $\mu=0$. As this holds for every
+nonarchimedean valuation, all coefficients of $V$ lie in $\OK$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:even} and \cref{fact:majure},
+$S_{12}(\Gamma_1(N))=2m\Z$ for some integer $m\ge1$. Put
+\[
+  V(z)=\exp\bigl(-\tau_1f(z)/m\bigr).
+\]
+By \eqref{eq:S-def}, $V(\gamma z)/V(z)=e^{-\pi iS_{12}(\gamma)/m}=1$ for
+$\gamma\in\Gamma_1(N)$, and $V^m=U$. By \cref{prop:even}, $U$ is a modular unit,
+and by \eqref{eq:U} its coefficients lie in $\Z[\zeta]$. Apply \cref{lem:roots}
+with $K=\Q(\zeta)$. In particular the coefficient
+\[
+  \coef1V=-\frac{\tau_1}m
+\]
+is an algebraic integer. Its square is the rational number $\varepsilon q_1/m^2$ by
+\eqref{eq:gauss}, so this is an integer:
+\begin{equation}\label{eq:m2}
+  m^2\mid q_1 .
+\end{equation}
+
+If one conductor is odd, we may assume by \cref{fact:fricke} that $q_1$ is odd.
+Then $q_1$ is squarefree (\cref{fact:conductors}), and \eqref{eq:m2} gives $m=1$.
+
+Suppose both conductors are even, and write $q_1=4d_0$ or $q_1=8d_0$ with $d_0$ odd
+and squarefree; then \eqref{eq:m2} allows only $m=1$ or $m=2$. Suppose $m=2$. Both
+characters vanish on even integers, so $A(n)=0$ for even $n$, and
+\[
+  f=\sQ+A(3)\sQ^3+O(\sQ^5),\qquad A(3)=\chi_2(3)+\frac{\chi_1(3)}3\in\tfrac13\Z.
+\]
+For $V=\exp(-\tau_1f/2)$ a direct expansion gives
+\begin{equation}\label{eq:V-coeffs}
+  \coef2V=\frac{\tau_1^2}8,\qquad \coef4V=\frac{\tau_1^2A(3)}4+\frac{\tau_1^4}{384}.
+\end{equation}
+If $q_1=4d_0$, the first coefficient is $\varepsilon d_0/2$, which is not an integer.
+If $q_1=8d_0$, put $k=3A(3)\in\Z$; the second coefficient is
+\[
+  2\varepsilon d_0A(3)+\frac{d_0^2}6=\frac{d_0(4\varepsilon k+d_0)}6,
+\]
+whose numerator is odd, so it is not an integer. In both cases a rational number
+that must be an algebraic integer is not an integer, contradicting
+\cref{lem:roots}. Hence $m=1$.
+\end{proof}
